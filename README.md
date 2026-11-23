@@ -47,3 +47,10 @@ removed if the write fails, so a crash during `write` does not leave a stray
 - `atomic_write_text(path, text, *, encoding="utf-8", errors="strict", mode=None, fsync=True)`
 - `AtomicWriter(path, *, mode=None, fsync=True)` — context manager yielding a
   binary file object.
+
+## Design notes
+
+The window stores values eagerly rather than keeping running aggregates. Running
+sums drift with floating point over long streams, and recomputing from a small
+buffer is cheap enough that the drift is not worth the speed.
+
